@@ -17,17 +17,25 @@ export interface EstudianteModel {
   providedIn: 'root'
 })
 export class Estudiante {
-  private apiUrl = 'http://localhost:3000/api-backend-prueba/estudiante'; //Esta es la ruta del backend y /estudiante es el servicio disponible especialmente para estudiante. Ver documentación
+  private apiUrl = 'https://backend-registroformulario.onrender.com/api-backend-prueba/estudiante'; //Esta es la ruta del backend y /estudiante es el servicio disponible especialmente para estudiante. Ver documentación
   private http = inject(HttpClient);
 
   //Acción que se conecta con el backend en la nuve para enviar los datos del estudiante a crear. La ruta esta en apiUrl
   getEstudiantes(): Observable<EstudianteModel[]> {
-    return this.http.get<EstudianteModel[]>(this.apiUrl);
+    return this.http.get<EstudianteModel[]>(`${this.apiUrl}/listar`);
   }
 
   //Acción que se conecta con el backend en la nuve para solicitar todos los estudiantes registrados. La ruta esta en apiUrl
   crearEstudiante(estudiante: EstudianteModel): Observable<EstudianteModel> {
     return this.http.post<EstudianteModel>(`${this.apiUrl}/crear`, estudiante);
+  }
+
+  eliminarEstudiante(rut: string): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/eliminar/${rut}`);
+  }
+
+  buscarPorRut(rut: string): Observable<EstudianteModel> {
+    return this.http.get<EstudianteModel>(`${this.apiUrl}/buscar/${rut}`);
   }
 
   //Con estos dos métodos, estamos conectandonos con el API (backend) en la nube para crear y obtener estudiante

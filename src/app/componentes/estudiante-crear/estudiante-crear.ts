@@ -2,11 +2,12 @@ import { Component, inject  } from '@angular/core';
 import { Estudiante, EstudianteModel } from '../../servicios/estudiante';
 import { FormControl, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-estudiante-crear',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterModule],
   templateUrl: './estudiante-crear.html',
   styleUrl: './estudiante-crear.css'
 })
