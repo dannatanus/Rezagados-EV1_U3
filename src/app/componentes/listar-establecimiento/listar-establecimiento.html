@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h2>Listado de Establecimientos</h2>
+
+  <div *ngIf="mensajeError" class="alert alert-danger mt-3">
+    {{ mensajeError }}
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info mt-3">
+    Cargando datos...
+  </div>
+
+  <div *ngIf="!cargando && !mensajeError" class="table-responsive mt-3">
+    
+    <table class="table table-striped table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Identificador</th>
+          <th>Nombre</th>
+          <th>Dirección</th>
+          <th>Capacidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of lista">
+          <td>{{ item.identificador }}</td>
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.direccion }}</td>
+          <td>{{ item.capacidad }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="lista.length === 0" class="alert alert-warning">
+      No hay establecimientos registrados todavía.
+    </div>
+
+  </div>
+</div>

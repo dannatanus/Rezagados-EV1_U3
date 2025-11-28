@@ -1,6 +1,7 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { App } from './app/app';
+// CORRECCIÓN: Importamos "AppComponent", que es el nombre real de la clase
+import { AppComponent } from './app/app'; // O './app/app.component' si tu archivo tiene ese nombre largo
 
-bootstrapApplication(App, appConfig)
+bootstrapApplication(AppComponent, appConfig)
   .catch((err) => console.error(err));

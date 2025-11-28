@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <div class="card p-4 shadow-sm">
+    <h2>Registrar Establecimiento</h2>
+    
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      
+      <div class="mb-3">
+        <label class="form-label">Identificador (Código único)</label>
+        <input type="text" class="form-control" formControlName="identificador" placeholder="Ej: lincoyan001">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nombre del Establecimiento</label>
+        <input type="text" class="form-control" formControlName="nombre">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" formControlName="direccion">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Capacidad (Personas)</label>
+        <input type="number" class="form-control" formControlName="capacidad">
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        Guardar
+      </button>
+    </form>
+
+    <div *ngIf="mensaje" class="alert mt-3" 
+         [ngClass]="{'alert-success': tipoMensaje === 'success', 'alert-danger': tipoMensaje === 'error'}">
+      {{ mensaje }}
+    </div>
+  </div>
+</div>
